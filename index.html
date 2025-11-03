@@ -1,140 +1,192 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Taschen-Umfrage</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f8f9fa;
-      color: #333;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
       max-width: 800px;
-      margin: 40px auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin: 20px auto;
+      padding: 0 15px;
+      background: #f9f9f9;
+      color: #222;
     }
     h1 {
       text-align: center;
-      color: #2c3e50;
-    }
-    h2 {
-      color: #0077b6;
-      margin-top: 40px;
+      margin-bottom: 1rem;
     }
     label {
       display: block;
-      margin: 10px 0 5px;
+      margin-top: 20px;
       font-weight: bold;
     }
     textarea {
       width: 100%;
-      min-height: 60px;
+      min-height: 80px;
+      margin-top: 6px;
       padding: 8px;
-      border-radius: 6px;
+      font-size: 1rem;
       border: 1px solid #ccc;
-      font-size: 15px;
+      border-radius: 4px;
       resize: vertical;
     }
+    .center {
+      text-align: center;
+      margin-top: 25px;
+    }
     button {
-      display: block;
-      margin: 30px auto;
-      padding: 12px 25px;
-      font-size: 16px;
-      color: white;
-      background-color: #0077b6;
-      border: none;
-      border-radius: 6px;
       cursor: pointer;
+      font-size: 1.1rem;
+      margin: 5px 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #287bff;
+      color: white;
+      transition: background-color 0.3s ease;
     }
     button:hover {
-      background-color: #005f86;
+      background-color: #0056e0;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Taschen-Umfrage</h1>
+  <h1>Taschen-Umfrage</h1>
+  <form id="surveyForm" action="https://formsubmit.co/tylermauricekruse@gmail.com" method="POST">
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_subject" value="Neue Taschen-Umfrage eingegangen!" />
 
-    <h2>1. Nutzung & Alltag</h2>
-    <label>Wann und wofür benutzt du im Alltag am häufigsten eine Tasche?</label>
-    <textarea></textarea>
-    <label>Wie viele Taschen besitzt du aktuell und welche nutzt du am liebsten?</label>
-    <textarea></textarea>
-    <label>Welche Tasche nimmst du fast immer mit, und warum genau diese?</label>
-    <textarea></textarea>
-    <label>Gibt es Momente, in denen du denkst: „Ich wünschte, ich hätte eine bessere Tasche“? Wann ist das?</label>
-    <textarea></textarea>
+    <label>1. Wann und wofür benutzt du im Alltag am häufigsten eine Tasche? (z. B. Schule, Sport, Freizeit, Reisen)</label>
+    <textarea name="frage1" required></textarea>
 
-    <h2>2. Design & Stil</h2>
-    <label>Wie sollte eine Tasche aussehen, damit sie dir richtig gefällt?</label>
-    <textarea></textarea>
-    <label>Welche Farben, Formen oder Materialien findest du aktuell cool?</label>
-    <textarea></textarea>
-    <label>Magst du lieber auffällige Designs oder lieber schlichte?</label>
-    <textarea></textarea>
-    <label>Wie wichtig ist dir „stylisch“ im Vergleich zu „praktisch“?</label>
-    <textarea></textarea>
-    <label>Gibt es Marken, deren Stil du richtig gut findest? Warum?</label>
-    <textarea></textarea>
+    <label>2. Wie viele Taschen besitzt du aktuell und welche nutzt du am liebsten?</label>
+    <textarea name="frage2" required></textarea>
 
-    <h2>3. Funktionen & Details</h2>
-    <label>Was ist dir bei einer Tasche am wichtigsten?</label>
-    <textarea></textarea>
-    <label>Wie trägst du deine Tasche am liebsten?</label>
-    <textarea></textarea>
-    <label>Wenn du eine Tasche selbst designen könntest – was müsste sie haben?</label>
-    <textarea></textarea>
-    <label>Welche Details machen für dich den Unterschied zwischen „normal“ und „perfekt“?</label>
-    <textarea></textarea>
+    <label>3. Welche Tasche nimmst du fast immer mit, und warum genau diese?</label>
+    <textarea name="frage3" required></textarea>
 
-    <h2>4. Nachhaltigkeit</h2>
-    <label>Achtet du beim Kauf auf Nachhaltigkeit oder Herkunft?</label>
-    <textarea></textarea>
-    <label>Wäre dir wichtig, dass sie recycelt oder vegan ist?</label>
-    <textarea></textarea>
-    <label>Würdest du mehr bezahlen, wenn sie fair hergestellt ist?</label>
-    <textarea></textarea>
-    <label>Wie wichtig ist dir Umweltfreundlichkeit im Vergleich zu Design?</label>
-    <textarea></textarea>
+    <label>4. Gibt es Momente, in denen du denkst: „Ich wünschte, ich hätte eine bessere Tasche“? Wann ist das?</label>
+    <textarea name="frage4" required></textarea>
 
-    <h2>5. Kaufverhalten</h2>
-    <label>Wie viel würdest du maximal für eine richtig gute Tasche ausgeben?</label>
-    <textarea></textarea>
-    <label>Wo kaufst du am liebsten Taschen?</label>
-    <textarea></textarea>
-    <label>Was überzeugt dich beim Kauf einer Tasche?</label>
-    <textarea></textarea>
-    <label>Hast du schon einmal eine Tasche nicht gekauft, obwohl sie dir gefiel? Warum?</label>
-    <textarea></textarea>
+    <label>5. Wie sollte eine Tasche aussehen, damit sie dir richtig gefällt? Welche Farben, Formen oder Materialien findest du aktuell cool?</label>
+    <textarea name="frage5" required></textarea>
 
-    <h2>6. Social Media & Trends</h2>
-    <label>Welche Social-Media-Trends beeinflussen deinen Stil oder deine Kaufentscheidungen?</label>
-    <textarea></textarea>
-    <label>Würdest du eine Tasche kaufen, wenn du sie auf TikTok/Instagram siehst?</label>
-    <textarea></textarea>
-    <label>Welche Funktionen findest du spannend?</label>
-    <textarea></textarea>
-    <label>Soll eine Tasche eher zu deinem Look passen oder praktisch sein?</label>
-    <textarea></textarea>
+    <label>6. Magst du lieber auffällige Designs oder lieber schlichte, die zu allem passen?</label>
+    <textarea name="frage6" required></textarea>
 
-    <h2>7. Kreative Fragen</h2>
-    <label>Beschreib deine Traumtasche in drei Worten.</label>
-    <textarea></textarea>
-    <label>Wenn deine Tasche sprechen könnte – was würde sie über dich sagen?</label>
-    <textarea></textarea>
-    <label>Was nervt dich an Taschen, die du bisher hattest?</label>
-    <textarea></textarea>
-    <label>Was müsste „die Tasche der Zukunft“ können?</label>
-    <textarea></textarea>
+    <label>7. Wie wichtig ist dir, dass deine Tasche „stylisch“ aussieht, im Vergleich zu „praktisch“ zu sein?</label>
+    <textarea name="frage7" required></textarea>
 
-    <button type="submit">Absenden</button>
-  </div>
+    <label>8. Gibt es Taschenmarken, deren Stil du richtig gut findest? Warum genau?</label>
+    <textarea name="frage8" required></textarea>
+
+    <label>9. Was ist dir bei einer Tasche am wichtigsten? (z. B. viele Fächer, leicht, robust, Laptopfach, wasserfest, Handyfach)</label>
+    <textarea name="frage9" required></textarea>
+
+    <label>10. Wie trägst du deine Tasche am liebsten? (Rucksack, Crossbody, Schultertasche, Umhängetasche, Tote Bag?)</label>
+    <textarea name="frage10" required></textarea>
+
+    <label>11. Wenn du eine Tasche selbst designen könntest – was müsste sie unbedingt haben?</label>
+    <textarea name="frage11" required></textarea>
+
+    <label>12. Welche kleinen Details machen für dich den Unterschied zwischen einer „normalen“ und einer „perfekten“ Tasche?</label>
+    <textarea name="frage12" required></textarea>
+
+    <label>13. Achte beim Kauf von Taschen auf Nachhaltigkeit oder Herkunft?</label>
+    <textarea name="frage13" required></textarea>
+
+    <label>14. Wäre dir wichtig, dass eine Tasche aus recycelten Materialien oder vegan produziert wird?</label>
+    <textarea name="frage14" required></textarea>
+
+    <label>15. Würdest du mehr bezahlen, wenn du weißt, dass sie fair hergestellt wurde?</label>
+    <textarea name="frage15" required></textarea>
+
+    <label>16. Wie wichtig ist dir, dass ein Produkt umweltfreundlich ist, wenn es trotzdem cool aussieht?</label>
+    <textarea name="frage16" required></textarea>
+
+    <label>17. Wie viel würdest du maximal für eine richtig gute Tasche ausgeben?</label>
+    <textarea name="frage17" required></textarea>
+
+    <label>18. Wo kaufst du am liebsten Taschen? (z. B. Online, Instagram/TikTok-Shop, Laden, Secondhand)</label>
+    <textarea name="frage18" required></textarea>
+
+    <label>19. Was überzeugt dich, eine Tasche zu kaufen? (z. B. Aussehen, Marke, Empfehlung, Influencer, Preis, Nachhaltigkeit)</label>
+    <textarea name="frage19" required></textarea>
+
+    <label>20. Hast du schon einmal eine Tasche gesehen, die du cool fandest, aber nicht gekauft hast? Warum?</label>
+    <textarea name="frage20" required></textarea>
+
+    <label>21. Welche Social-Media-Trends beeinflussen deinen Stil oder deine Kaufentscheidungen?</label>
+    <textarea name="frage21" required></textarea>
+
+    <label>22. Würdest du eher eine Tasche kaufen, wenn du sie bei jemandem auf TikTok oder Instagram siehst?</label>
+    <textarea name="frage22" required></textarea>
+
+    <label>23. Welche Funktionen fändest du spannend – z. B. integrierte Powerbank, reflektierendes Material, Smart Pocket fürs Handy?</label>
+    <textarea name="frage23" required></textarea>
+
+    <label>24. Soll eine Tasche eher zu deinem Look passen oder einfach praktisch sein – was zählt mehr für dich?</label>
+    <textarea name="frage24" required></textarea>
+
+    <label>25. Beschreib deine Traumtasche in drei Worten.</label>
+    <textarea name="frage25" required></textarea>
+
+    <label>26. Wenn deine Tasche sprechen könnte – was würde sie über dich sagen? 😄</label>
+    <textarea name="frage26" required></textarea>
+
+    <label>27. Was nervt dich an Taschen, die du bisher hattest?</label>
+    <textarea name="frage27" required></textarea>
+
+    <label>28. Stell dir vor, es gäbe „die Tasche der Zukunft“ – was müsste sie können?</label>
+    <textarea name="frage28" required></textarea>
+
+    <div class="center">
+      <button type="submit">📨 Absenden</button>
+      <button type="button" onclick="saveAnswers()">💾 Antworten speichern</button>
+      <button type="button" onclick="downloadAnswers()">⬇️ Antworten herunterladen</button>
+    </div>
+  </form>
+
+  <script>
+    // Antworten speichern im Local Storage
+    function saveAnswers() {
+      const textareas = document.querySelectorAll("textarea");
+      textareas.forEach((ta) => {
+        localStorage.setItem(ta.name, ta.value);
+      });
+      alert("Antworten wurden gespeichert!");
+    }
+
+    // Antworten aus Local Storage laden (wenn Seite neu geladen wird)
+    window.onload = () => {
+      const textareas = document.querySelectorAll("textarea");
+      textareas.forEach((ta) => {
+        if (localStorage.getItem(ta.name)) {
+          ta.value = localStorage.getItem(ta.name);
+        }
+      });
+    };
+
+    // Antworten als Textdatei herunterladen
+    function downloadAnswers() {
+      const textareas = document.querySelectorAll("textarea");
+      let content = "Taschen-Umfrage Antworten\n\n";
+      textareas.forEach((ta, i) => {
+        content += `Frage ${i + 1}:\n${ta.value}\n\n`;
+      });
+
+      const blob = new Blob([content], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "taschen-umfrage.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
 </body>
 </html>

@@ -22,15 +22,11 @@
     }
     h1 {
       text-align: center;
-      color: #2c3e50;
-    }
-    h2 {
       color: #0077b6;
-      margin-top: 40px;
     }
     label {
       display: block;
-      margin: 10px 0 5px;
+      margin-top: 15px;
       font-weight: bold;
     }
     textarea {
@@ -43,8 +39,8 @@
       resize: vertical;
     }
     button {
-      display: block;
-      margin: 30px auto;
+      display: inline-block;
+      margin-top: 25px;
       padding: 12px 25px;
       font-size: 16px;
       color: white;
@@ -56,85 +52,81 @@
     button:hover {
       background-color: #005f86;
     }
+    .center {
+      text-align: center;
+      margin-top: 30px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>Taschen-Umfrage</h1>
 
-    <h2>1. Nutzung & Alltag</h2>
-    <label>Wann und wofür benutzt du im Alltag am häufigsten eine Tasche?</label>
-    <textarea></textarea>
-    <label>Wie viele Taschen besitzt du aktuell und welche nutzt du am liebsten?</label>
-    <textarea></textarea>
-    <label>Welche Tasche nimmst du fast immer mit, und warum genau diese?</label>
-    <textarea></textarea>
-    <label>Gibt es Momente, in denen du denkst: „Ich wünschte, ich hätte eine bessere Tasche“? Wann ist das?</label>
-    <textarea></textarea>
+    <form id="surveyForm" action="https://formsubmit.co/tylermauricekruse@gmail.com" method="POST">
+      <!-- verhindert Spam -->
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="Neue Taschen-Umfrage eingegangen!">
 
-    <h2>2. Design & Stil</h2>
-    <label>Wie sollte eine Tasche aussehen, damit sie dir richtig gefällt?</label>
-    <textarea></textarea>
-    <label>Welche Farben, Formen oder Materialien findest du aktuell cool?</label>
-    <textarea></textarea>
-    <label>Magst du lieber auffällige Designs oder lieber schlichte?</label>
-    <textarea></textarea>
-    <label>Wie wichtig ist dir „stylisch“ im Vergleich zu „praktisch“?</label>
-    <textarea></textarea>
-    <label>Gibt es Marken, deren Stil du richtig gut findest? Warum?</label>
-    <textarea></textarea>
+      <label>1. Wann und wofür benutzt du im Alltag am häufigsten eine Tasche?</label>
+      <textarea name="frage1"></textarea>
 
-    <h2>3. Funktionen & Details</h2>
-    <label>Was ist dir bei einer Tasche am wichtigsten?</label>
-    <textarea></textarea>
-    <label>Wie trägst du deine Tasche am liebsten?</label>
-    <textarea></textarea>
-    <label>Wenn du eine Tasche selbst designen könntest – was müsste sie haben?</label>
-    <textarea></textarea>
-    <label>Welche Details machen für dich den Unterschied zwischen „normal“ und „perfekt“?</label>
-    <textarea></textarea>
+      <label>2. Wie viele Taschen besitzt du aktuell und welche nutzt du am liebsten?</label>
+      <textarea name="frage2"></textarea>
 
-    <h2>4. Nachhaltigkeit</h2>
-    <label>Achtet du beim Kauf auf Nachhaltigkeit oder Herkunft?</label>
-    <textarea></textarea>
-    <label>Wäre dir wichtig, dass sie recycelt oder vegan ist?</label>
-    <textarea></textarea>
-    <label>Würdest du mehr bezahlen, wenn sie fair hergestellt ist?</label>
-    <textarea></textarea>
-    <label>Wie wichtig ist dir Umweltfreundlichkeit im Vergleich zu Design?</label>
-    <textarea></textarea>
+      <label>3. Welche Tasche nimmst du fast immer mit, und warum genau diese?</label>
+      <textarea name="frage3"></textarea>
 
-    <h2>5. Kaufverhalten</h2>
-    <label>Wie viel würdest du maximal für eine richtig gute Tasche ausgeben?</label>
-    <textarea></textarea>
-    <label>Wo kaufst du am liebsten Taschen?</label>
-    <textarea></textarea>
-    <label>Was überzeugt dich beim Kauf einer Tasche?</label>
-    <textarea></textarea>
-    <label>Hast du schon einmal eine Tasche nicht gekauft, obwohl sie dir gefiel? Warum?</label>
-    <textarea></textarea>
+      <label>4. Gibt es Momente, in denen du denkst: „Ich wünschte, ich hätte eine bessere Tasche“?</label>
+      <textarea name="frage4"></textarea>
 
-    <h2>6. Social Media & Trends</h2>
-    <label>Welche Social-Media-Trends beeinflussen deinen Stil oder deine Kaufentscheidungen?</label>
-    <textarea></textarea>
-    <label>Würdest du eine Tasche kaufen, wenn du sie auf TikTok/Instagram siehst?</label>
-    <textarea></textarea>
-    <label>Welche Funktionen findest du spannend?</label>
-    <textarea></textarea>
-    <label>Soll eine Tasche eher zu deinem Look passen oder praktisch sein?</label>
-    <textarea></textarea>
-
-    <h2>7. Kreative Fragen</h2>
-    <label>Beschreib deine Traumtasche in drei Worten.</label>
-    <textarea></textarea>
-    <label>Wenn deine Tasche sprechen könnte – was würde sie über dich sagen?</label>
-    <textarea></textarea>
-    <label>Was nervt dich an Taschen, die du bisher hattest?</label>
-    <textarea></textarea>
-    <label>Was müsste „die Tasche der Zukunft“ können?</label>
-    <textarea></textarea>
-
-    <button type="submit">Absenden</button>
+      <div class="center">
+        <button type="submit">📨 Absenden</button>
+        <button type="button" onclick="saveAnswers()">💾 Antworten speichern</button>
+        <button type="button" onclick="downloadAnswers()">⬇️ Antworten herunterladen</button>
+      </div>
+    </form>
   </div>
+
+  <script>
+    // 🔹 Antworten lokal speichern (im Browser)
+    function saveAnswers() {
+      const answers = {};
+      document.querySelectorAll('textarea').forEach(t => {
+        answers[t.name] = t.value;
+      });
+      localStorage.setItem('taschenUmfrage', JSON.stringify(answers));
+      alert('Deine Antworten wurden lokal gespeichert ✅');
+    }
+
+    // 🔹 Beim Laden alte Antworten wiederherstellen
+    window.onload = () => {
+      const saved = JSON.parse(localStorage.getItem('taschenUmfrage'));
+      if (saved) {
+        Object.keys(saved).forEach(key => {
+          const field = document.querySelector(`[name="${key}"]`);
+          if (field) field.value = saved[key];
+        });
+      }
+    };
+
+    // 🔹 Herunterladen der Antworten als Textdatei
+    function downloadAnswers() {
+      const answers = {};
+      document.querySelectorAll('textarea').forEach(t => {
+        answers[t.name] = t.value;
+      });
+
+      let content = "Taschen-Umfrage - Antworten\n\n";
+      for (const [q, a] of Object.entries(answers)) {
+        content += `${q}: ${a}\n\n`;
+      }
+
+      const blob = new Blob([content], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "taschen-umfrage-antworten.txt";
+      a.click();
+    }
+  </script>
 </body>
 </html>
